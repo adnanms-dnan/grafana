@@ -4,14 +4,14 @@ app:
     notify: bkoshy@ecloudcontrol.com
     
 build:
-    version: 7.0
+    version: 10.4
     env: DEV
     build_file: none
     output_files: output/*.zip
-    image_template: grafana-7.0
+    image_template: grafana-10.4
     
 deploy:
-    context: alpha/DEV
+    context: adnanms-dnan/DEV
     type: statefulset
     replicas: 1
     port:
@@ -33,10 +33,10 @@ properties:
     GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET: 
       vault: GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET
     GF_AUTH_GENERIC_OAUTH_SCOPES: openid profile email  
-    GF_AUTH_GENERIC_OAUTH_AUTH_URL: https://appz.038ecc66.lowtouch.cloud/openid/authorize 
-    GF_AUTH_GENERIC_OAUTH_TOKEN_URL: https://appz.038ecc66.lowtouch.cloud/openid/token 
-    GF_AUTH_GENERIC_OAUTH_API_URL: https://appz.038ecc66.lowtouch.cloud/openid/userinfo 
+    GF_AUTH_GENERIC_OAUTH_AUTH_URL: https://adnanappz.lowtouchcloud.io/openid/authorize 
+    GF_AUTH_GENERIC_OAUTH_TOKEN_URL: https://adnanappz.lowtouchcloud.io/openid/token 
+    GF_AUTH_GENERIC_OAUTH_API_URL: https://adnanappz.lowtouchcloud.io/openid/userinfo 
     GF_AUTH_GENERIC_OAUTH_NAME_ATTRIBUTE_PATH: anyname
     GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH: contains(roles[*], 'admin') && 'Admin' || 'Viewer'
-    GF_SERVER_ROOT_URL: https://alpha-dev-grafana-7-0.038ecc66.lowtouch.cloud
-    revision: 61
+    GF_SERVER_ROOT_URL: https://adnan-grafana.lowtouchcloud.io
+    revision: 62
